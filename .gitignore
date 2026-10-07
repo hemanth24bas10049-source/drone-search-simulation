@@ -1,0 +1,19 @@
+# ROS 2 / colcon build artifacts
+build/
+install/
+log/
+
+# ROS 2 runtime logs
+.ros/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Editor / IDE files
+.vscode/
+.idea/
+
+# OS-generated files
+.DS_Store
+Thumbs.db

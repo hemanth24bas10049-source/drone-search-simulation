@@ -1,0 +1,298 @@
+<?xml version="1.0" ?>
+<sdf version="1.10">
+  <world name="search_world">
+<atmosphere type="adiabatic">
+    <temperature>300</temperature>
+    <temperature_gradient>0.1</temperature_gradient>
+</atmosphere>
+    <!-- Simulation physics -->
+    <physics name="1ms" type="ode">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1</real_time_factor>
+      <real_time_update_rate>1000</real_time_update_rate>
+    </physics>
+
+    <!-- Simulation clock -->
+    <plugin
+      filename="gz-sim-physics-system"
+      name="gz::sim::systems::Physics">
+    </plugin>
+    <plugin
+       filename="gz-sim-scene-broadcaster-system"
+       name="gz::sim::systems::SceneBroadcaster">
+    </plugin>
+    <!-- Ground plane -->
+    <model name="ground">
+      <static>true</static>
+
+      <link name="link">
+
+        <collision name="collision">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>30 30</size>
+            </plane>
+          </geometry>
+        </collision>
+
+        <visual name="visual">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>30 30</size>
+            </plane>
+          </geometry>
+        </visual>
+
+      </link>
+    </model>
+<!-- Obstacle 1: large block -->
+<model name="obstacle_1">
+  <static>true</static>
+  <pose>3 2 1 0 0 0</pose>
+
+  <link name="link">
+    <collision name="collision">
+      <geometry>
+        <box>
+          <size>2 2 2</size>
+        </box>
+      </geometry>
+    </collision>
+
+    <visual name="visual">
+      <geometry>
+        <box>
+          <size>2 2 2</size>
+        </box>
+      </geometry>
+    </visual>
+  </link>
+</model>
+
+
+<!-- Obstacle 2: long wall -->
+<model name="obstacle_2">
+  <static>true</static>
+  <pose>-3 3 1 0 0 0</pose>
+
+  <link name="link">
+    <collision name="collision">
+      <geometry>
+        <box>
+          <size>1 4 2</size>
+        </box>
+      </geometry>
+    </collision>
+
+    <visual name="visual">
+      <geometry>
+        <box>
+          <size>1 4 2</size>
+        </box>
+      </geometry>
+    </visual>
+  </link>
+</model>
+
+
+<!-- Obstacle 3: narrow vertical block -->
+<model name="obstacle_3">
+  <static>true</static>
+  <pose>4 -3 1 0 0 0</pose>
+
+  <link name="link">
+    <collision name="collision">
+      <geometry>
+        <box>
+          <size>3 1 2</size>
+        </box>
+      </geometry>
+    </collision>
+
+    <visual name="visual">
+      <geometry>
+        <box>
+          <size>3 1 2</size>
+        </box>
+      </geometry>
+    </visual>
+  </link>
+</model>
+
+
+<!-- Obstacle 4: central obstacle -->
+<model name="obstacle_4">
+  <static>true</static>
+  <pose>-2 -3 1 0 0 0</pose>
+
+  <link name="link">
+    <collision name="collision">
+      <geometry>
+        <box>
+          <size>1.5 1.5 2</size>
+        </box>
+      </geometry>
+    </collision>
+
+    <visual name="visual">
+      <geometry>
+        <box>
+          <size>1.5 1.5 2</size>
+        </box>
+      </geometry>
+    </visual>
+  </link>
+</model>
+
+<!-- Search boundary: North wall -->
+<model name="boundary_north">
+  <static>true</static>
+  <pose>0 6 1 0 0 0</pose>
+
+  <link name="link">
+    <collision name="collision">
+      <geometry>
+        <box>
+          <size>12 0.1 2</size>
+        </box>
+      </geometry>
+    </collision>
+
+    <visual name="visual">
+      <geometry>
+        <box>
+          <size>12 0.1 2</size>
+      </box>
+        </geometry>
+    </visual>
+  </link>
+</model>
+
+
+<!-- Search boundary: South wall -->
+<model name="boundary_south">
+  <static>true</static>
+  <pose>0 -6 1 0 0 0</pose>
+
+  <link name="link">
+    <collision name="collision">
+      <geometry>
+        <box>
+          <size>12 0.1 2</size>
+        </box>
+      </geometry>
+    </collision>
+
+    <visual name="visual">
+      <geometry>
+        <box>
+          <size>12 0.1 2</size>
+        </box>
+        </geometry>
+      </visual>
+    </link>
+  </model>
+
+
+<!-- Search boundary: East wall -->
+<model name="boundary_east">
+  <static>true</static>
+  <pose>6 0 1 0 0 0</pose>
+
+  <link name="link">
+    <collision name="collision">
+      <geometry>
+        <box>
+          <size>0.1 12 2</size>
+        </box>
+      </geometry>
+    </collision>
+
+    <visual name="visual">
+      <geometry>
+        <box>
+          <size>0.1 12 2</size>
+        </box>
+      </geometry>
+      </visual>
+    </link>
+  </model>
+
+
+<!-- Search boundary: West wall -->
+<model name="boundary_west">
+  <static>true</static>
+  <pose>-6 0 1 0 0 0</pose>
+
+  <link name="link">
+    <collision name="collision">
+      <geometry>
+        <box>
+          <size>0.1 12 2</size>
+        </box>
+      </geometry>
+    </collision>
+
+    <visual name="visual">
+      <geometry>
+        <box>
+          <size>0.1 12 2</size>
+        </box>
+        </geometry>
+      </visual>
+    </link>
+  </model>
+    <!-- Sun -->
+    <light name="sun" type="directional">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 20 0 0 0</pose>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.5 0.5 -1</direction>
+    </light>
+    <!-- Search drone -->
+    <include>
+      <uri>model://search_drone</uri>
+      <pose>4 0 1 0 0 0</pose>
+    </include>
+
+<!-- UWB Anchor -->
+<model name="uwb_anchor">
+    <static>true</static>
+    <pose>5 5 2 0 0 0</pose>
+
+    <link name="anchor_link">
+        <visual name="anchor_visual">
+            <geometry>
+                <box>
+                    <size>0.2 0.2 0.2</size>
+                </box>
+            </geometry>
+        </visual>
+
+        <collision name="anchor_collision">
+            <geometry>
+                <box>
+                    <size>0.2 0.2 0.2</size>
+                </box>
+            </geometry>
+        </collision>
+    </link>
+</model>
+
+ <!-- Sensors system -->
+    <plugin
+        filename="gz-sim-sensors-system"
+        name="gz::sim::systems::Sensors">
+        <render_engine>ogre2</render_engine>
+    </plugin>
+<!-- IMU system -->
+<plugin
+    filename="libgz-sim-imu-system.so"
+    name="gz::sim::systems::Imu">
+</plugin>
+
+  </world>
+</sdf>
