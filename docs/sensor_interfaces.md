@@ -180,6 +180,7 @@ Type:
 
 `geometry_msgs/msg/Twist`
 
+- Frame convention: Body frame. Linear and angular velocity commands are passed directly to Gazebo's `MulticopterVelocityControl` without coordinate-frame transformation.
 The autonomy algorithm should publish velocity commands here.
 
 Example:
