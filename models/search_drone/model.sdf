@@ -449,10 +449,10 @@
     name="gz::sim::systems::OdometryPublisher">
 
     <dimensions>3</dimensions>
-    <odomFrame>odom</odomFrame>
-    <robotBaseFrame>base_link</robotBaseFrame>
-    <odomTopic>/search_drone/odometry</odomTopic>
-    <tfTopic>/search_drone/tf</tfTopic>
+    <odom_frame>odom</odom_frame>
+    <robot_base_frame>base_link</robot_base_frame>
+    <odom_topic>/search_drone/odometry</odom_topic>
+    <tf_topic>/search_drone/tf</tf_topic>
     <publishTf>true</publishTf>
     <publishOdometry>true</publishOdometry>
 </plugin>
@@ -500,9 +500,15 @@
         </ray>
 
         <always_on>1</always_on>
-        <visualize>true</visualize>
+        <visualize>false</visualize>
     </sensor>
 </link>
+
+<!-- Fixed joint connecting LiDAR to drone body -->
+<joint name="lidar_joint" type="fixed">
+    <parent>base_link</parent>
+    <child>lidar_link</child>
+</joint>
 
 <!-- RGB Camera -->
 <link name="camera_link">
@@ -524,8 +530,8 @@
             <horizontal_fov>1.047</horizontal_fov>
 
             <image>
-                <width>640</width>
-                <height>480</height>
+                <width>320</width>
+                <height>240</height>
                 <format>R8G8B8</format>
             </image>
 
@@ -536,8 +542,8 @@
         </camera>
 
         <always_on>1</always_on>
-        <update_rate>30</update_rate>
-        <visualize>true</visualize>
+        <update_rate>10</update_rate>
+        <visualize>false</visualize>
     </sensor>
 </link>
 
@@ -563,8 +569,8 @@
         <camera>
             <horizontal_fov>1.047</horizontal_fov>
             <image>
-                <width>320</width>
-                <height>240</height>
+                <width>160</width>
+                <height>120</height>
                 <format>L16</format>
             </image>
             <clip>
@@ -574,8 +580,8 @@
         </camera>
 
         <always_on>1</always_on>
-        <update_rate>30</update_rate>
-        <visualize>true</visualize>
+        <update_rate>10</update_rate>
+        <visualize>false</visualize>
         <topic>thermal_camera</topic>
 <plugin
     filename="gz-sim-thermal-sensor-system"

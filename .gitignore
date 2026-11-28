@@ -17,3 +17,15 @@ __pycache__/
 # OS-generated files
 .DS_Store
 Thumbs.db
+
+# Local development backups
+*.backup
+*.astar_backup
+*.coverage_backup
+*.phase*_backup
+*.phase*_checkpoint
+*.before_*
+
+# Generated Gazebo frame diagrams
+frames_*.gv
+frames_*.pdf

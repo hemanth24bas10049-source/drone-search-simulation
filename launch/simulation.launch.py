@@ -52,10 +52,19 @@ def generate_launch_description():
     # ============================================================
     # ROS <-> Gazebo bridges
     # ============================================================
-
+    clock_bridge = Node(
+        package='ros_gz_bridge',
+        executable='parameter_bridge',
+        name='clock_bridge',
+        arguments=[
+            '/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock'
+        ],
+        output='screen'
+    )
     imu_bridge = Node(
         package='ros_gz_bridge',
         executable='parameter_bridge',
+         name='imu_bridge',
         arguments=[
             '/world/search_world/model/search_drone/link/base_link/sensor/imu/imu@sensor_msgs/msg/Imu[gz.msgs.IMU'
         ],
@@ -65,6 +74,7 @@ def generate_launch_description():
     lidar_bridge = Node(
         package='ros_gz_bridge',
         executable='parameter_bridge',
+        name='lidar_bridge',
         arguments=[
             '/world/search_world/model/search_drone/link/lidar_link/sensor/lidar/scan@sensor_msgs/msg/LaserScan[gz.msgs.LaserScan'
         ],
@@ -74,6 +84,7 @@ def generate_launch_description():
     rgb_bridge = Node(
         package='ros_gz_bridge',
         executable='parameter_bridge',
+        name='rgb_bridge',
         arguments=[
             '/world/search_world/model/search_drone/link/camera_link/sensor/rgb_camera/image@sensor_msgs/msg/Image[gz.msgs.Image'
         ],
@@ -83,6 +94,7 @@ def generate_launch_description():
     thermal_bridge = Node(
         package='ros_gz_bridge',
         executable='parameter_bridge',
+        name='thermal_bridge',
         arguments=[
             '/thermal_camera@sensor_msgs/msg/Image[gz.msgs.Image'
         ],
@@ -91,17 +103,9 @@ def generate_launch_description():
     odometry_bridge = Node(
         package='ros_gz_bridge',
         executable='parameter_bridge',
+        name='odometry_bridge',
         arguments=[
-            '/model/search_drone/odometry@nav_msgs/msg/Odometry[gz.msgs.Odometry'
-        ],
-        output='screen'
-    )
-
-    uwb_pose_bridge = Node(
-        package='ros_gz_bridge',
-        executable='parameter_bridge',
-        arguments=[
-            '/model/search_drone/pose@geometry_msgs/msg/PoseArray[gz.msgs.Pose_V'
+            '/search_drone/odometry@nav_msgs/msg/Odometry[gz.msgs.Odometry'
         ],
         output='screen'
     )
@@ -109,12 +113,68 @@ def generate_launch_description():
     flight_bridge = Node(
         package='ros_gz_bridge',
         executable='parameter_bridge',
+        name='flight_bridge',
         arguments=[
             '/search_drone/gazebo/command/twist@geometry_msgs/msg/Twist]gz.msgs.Twist'
         ],
         output='screen'
     )
+    enable_bridge = Node(
+        package='ros_gz_bridge',
+        executable='parameter_bridge',
+        name='enable_bridge',
+        arguments=[
+            '/search_drone/enable@std_msgs/msg/Bool]gz.msgs.Boolean'
+        ],
+        output='screen'
+    )
+    # ============================================================
+    # Static TF publishers for drone sensors
+    # ============================================================
 
+    lidar_static_tf = Node(
+        package='tf2_ros',
+        executable='static_transform_publisher',
+        arguments=[
+            '--x', '0', '--y', '0', '--z', '0.15',
+            '--frame-id', 'base_link',
+            '--child-frame-id', 'search_drone/lidar_link/lidar'
+        ],
+        output='screen'
+    )
+
+    rgb_static_tf = Node(
+        package='tf2_ros',
+        executable='static_transform_publisher',
+        arguments=[
+            '--x', '0.25', '--y', '0', '--z', '0.05',
+            '--frame-id', 'base_link',
+            '--child-frame-id', 'search_drone/camera_link/rgb_camera'
+        ],
+        output='screen'
+    )
+
+    thermal_static_tf = Node(
+        package='tf2_ros',
+        executable='static_transform_publisher',
+        arguments=[
+            '--x', '0.25', '--y', '0', '--z', '0.05',
+            '--frame-id', 'base_link',
+            '--child-frame-id', 'search_drone/thermal_camera_link/thermal_camera'
+        ],
+        output='screen'
+    )
+
+    imu_static_tf = Node(
+        package='tf2_ros',
+        executable='static_transform_publisher',
+        arguments=[
+            '--x', '0', '--y', '0', '--z', '0',
+            '--frame-id', 'base_link',
+            '--child-frame-id', 'search_drone/base_link/imu'
+        ],
+        output='screen'
+    )
     # ============================================================
     # Standardized sensor relay nodes
     # ============================================================
@@ -176,6 +236,29 @@ def generate_launch_description():
         executable='communication_status.py',
         output='screen'
     )
+    ground_station_heartbeat = Node(
+    package='drone_search_sim',
+    executable='ground_station_heartbeat.py',
+    output='screen'
+    )
+
+    communication_monitor = Node(
+    package='drone_search_sim',
+    executable='communication_monitor.py',
+    output='screen'
+    )
+
+    safety_manager = Node(
+    package='drone_search_sim',
+    executable='safety_manager.py',
+    output='screen'
+    )
+
+    safety_command_gate = Node(
+        package='drone_search_sim',
+        executable='safety_command_gate.py',
+        output='screen'
+    )
 
     flight_interface = Node(
         package='drone_search_sim',
@@ -193,13 +276,14 @@ def generate_launch_description():
         unpause,
 
         # Bridges
-        imu_bridge,
+        clock_bridge,
+         imu_bridge,
         lidar_bridge,
         rgb_bridge,
         thermal_bridge,
         odometry_bridge,
-        uwb_pose_bridge,
         flight_bridge,
+        enable_bridge,
 
         # Relay nodes
         imu_relay,
@@ -208,10 +292,20 @@ def generate_launch_description():
         thermal_camera_relay,
         odometry_relay,
 
+        # Static sensor transforms
+        lidar_static_tf,
+        rgb_static_tf,
+        thermal_static_tf,
+        imu_static_tf,
+
         # Custom sensor/system nodes
         uwb_range,
         co2_sensor,
         mimo_radar,
         communication_status,
+        ground_station_heartbeat,
+        communication_monitor,
+        safety_manager,
+        safety_command_gate,
         flight_interface,
     ])

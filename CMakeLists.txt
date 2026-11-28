@@ -27,6 +27,8 @@ install(
 install(
   PROGRAMS
     scripts/communication_status.py
+    scripts/communication_monitor.py
+    scripts/ground_station_heartbeat.py
     scripts/uwb_range.py
     scripts/co2_sensor.py
     scripts/mimo_radar.py
@@ -36,6 +38,9 @@ install(
     scripts/thermal_camera_relay.py
     scripts/odometry_relay.py
     scripts/flight_interface.py
+    scripts/bcd_rap_autonomy.py
+    scripts/safety_manager.py
+    scripts/safety_command_gate.py
   DESTINATION lib/${PROJECT_NAME}
 )
 

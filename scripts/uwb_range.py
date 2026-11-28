@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
 
 import math
-
 import rclpy
-from rclpy.node import Node
 
-from geometry_msgs.msg import PoseArray
+from rclpy.node import Node
+from nav_msgs.msg import Odometry
 from std_msgs.msg import Float32
 
 
@@ -26,8 +25,8 @@ class UWBRange(Node):
         )
 
         self.subscription = self.create_subscription(
-            PoseArray,
-            '/model/search_drone/pose',
+            Odometry,
+            '/search_drone/odometry',
             self.pose_callback,
             10
         )
@@ -42,18 +41,13 @@ class UWBRange(Node):
         )
 
     def pose_callback(self, msg):
-
-        if len(msg.poses) == 0:
-            return
-
-        pose = msg.poses[0]
+        pose = msg.pose.pose
 
         self.drone_x = pose.position.x
         self.drone_y = pose.position.y
         self.drone_z = pose.position.z
 
     def publish_range(self):
-
         if self.drone_x is None:
             return
 
@@ -69,14 +63,11 @@ class UWBRange(Node):
 
         msg = Float32()
         msg.data = float(distance)
-
         self.publisher.publish(msg)
 
 
 def main(args=None):
-
     rclpy.init(args=args)
-
     node = UWBRange()
 
     try:

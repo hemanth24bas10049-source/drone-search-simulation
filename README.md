@@ -100,8 +100,8 @@ The current high-level architecture is:
 The current simulation has been developed and tested with:
 
 Component	Version / Environment
-Host OS	Windows 11
-Linux environment	WSL2
+Host OS        macOS (Apple Silicon)
+Linux environment    UTM virtual machine
 Linux distribution	Ubuntu 24.04 LTS
 ROS 2	Jazzy
 Gazebo	Gazebo Sim / Harmonic
@@ -110,9 +110,9 @@ Build system	colcon + ament_cmake
 Primary language	Python
 Simulation description	SDF
 
-The project is currently intended to run in a headless Gazebo configuration under WSL2.
+The project has been tested in a headless Gazebo configuration under Ubuntu 24.04 ARM64 in UTM on an Apple Silicon Mac.
 
-The Gazebo GUI is deliberately disabled in the automated launch configuration because of graphics/OpenGL compatibility issues under the current WSL2 environment. The Gazebo simulation server itself runs correctly.
+The Gazebo GUI is deliberately disabled in the automated launch configuration because of graphics/OpenGL compatibility issues under the current UTM environment. The Gazebo simulation server itself runs correctly.
 
 4. Package Structure
 drone_search_sim/
@@ -320,7 +320,8 @@ Automated headless launch
 Automatic simulation unpause
 Initial end-to-end flight command validation
 Under Development
-Integration of the BCD-RAP search algorithm
+Standalone BCD-RAP coverage planner implemented; all 15 standalone tests pass
+ROS 2 integration of BCD-RAP with live flight topics
 Search mission execution
 Obstacle avoidance integration
 Sensor fusion and mission-level logic
